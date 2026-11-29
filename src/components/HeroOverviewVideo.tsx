@@ -21,7 +21,8 @@ interface VideoChapter {
 
 const VIDEO_DURATION_SEC = 30;
 const VIDEO_SRC = '/media/ecomatch-30s-overview.mp4';
-const POSTER_SRC = '/src/assets/images/social_preview_ecomatch_1795809376206.jpg';
+import posterUrl from '../assets/images/social_preview_ecomatch_1795809376206.jpg';
+const POSTER_SRC = posterUrl;
 
 export const HeroOverviewVideo: React.FC<HeroOverviewVideoProps> = ({
   impact,
@@ -43,7 +44,7 @@ export const HeroOverviewVideo: React.FC<HeroOverviewVideoProps> = ({
         endSec: 7.5,
         kicker: '00–07s · The Healthcare Supply Paradox',
         headline: 'Expiring surplus in one hospital. Urgent shortages kilometres away.',
-        detail: `Isolated purchasing leaves $${impact.predicted.inventoryAtRiskUsd.toLocaleString()} in medical consumables projected to expire unused across ${facilityCount} facilities.`,
+        detail: `In our synthetic inventory scenario, isolated purchasing leaves $${impact.predicted.inventoryAtRiskUsd.toLocaleString()} in medical consumables projected to expire unused across ${facilityCount} facilities.`,
       },
       {
         id: 'forecast',
@@ -62,7 +63,7 @@ export const HeroOverviewVideo: React.FC<HeroOverviewVideoProps> = ({
         endSec: 22.5,
         kicker: '15–22s · Safety-Gated Redistribution',
         headline: 'Automated compliance gates paired with human-approved corridors.',
-        detail: `${matchCount} verified donor-to-clinic corridors matched for storage compatibility and shelf life—zero recalled or expired lots permitted.`,
+        detail: `${matchCount} eligible simulated donor-to-clinic corridors matched for storage compatibility and shelf life—zero recalled or expired lots permitted.`,
       },
       {
         id: 'impact',
@@ -70,8 +71,8 @@ export const HeroOverviewVideo: React.FC<HeroOverviewVideoProps> = ({
         startSec: 22.5,
         endSec: 30,
         kicker: '22–30s · Measurable UN SDG 12 Impact',
-        headline: 'Reclaim budgets, prevent incineration, and protect care capacity.',
-        detail: `Simulated LP network delivers ${impact.simulatedOptimised.potentialWasteReductionPct}% waste reduction, $${impact.simulatedOptimised.potentialNetSavingsUsd.toLocaleString()} net savings, and ${impact.simulatedOptimised.potentialAvoidedCo2eKg} kg CO2e avoided.`,
+        headline: 'Explore potential savings, avoided waste and care capacity.',
+        detail: `Independent synthetic redistribution scenario estimates ${impact.simulatedOptimised.potentialWasteReductionPct}% waste reduction, $${impact.simulatedOptimised.potentialNetSavingsUsd.toLocaleString()} net savings, and ${impact.simulatedOptimised.potentialAvoidedCo2eKg} kg CO2e avoided.`,
       },
     ],
     [
@@ -156,14 +157,13 @@ export const HeroOverviewVideo: React.FC<HeroOverviewVideoProps> = ({
   return (
     <div className="relative h-full min-h-[340px] sm:min-h-[400px] w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#07101F] flex flex-col justify-between">
       {/* Auto-Playing Muted 30-Second Visual Overview Video */}
-      <div className="relative flex-1 min-h-[260px] sm:min-h-[320px] w-full overflow-hidden">
+      <div className="relative flex-1 min-h-[340px] sm:min-h-[320px] w-full overflow-hidden">
         {!videoFailed ? (
           <video
             ref={videoRef}
             src={VIDEO_SRC}
             poster={POSTER_SRC}
-            autoPlay
-            muted
+                        muted
             loop
             playsInline
             preload="metadata"
@@ -193,7 +193,7 @@ export const HeroOverviewVideo: React.FC<HeroOverviewVideoProps> = ({
         />
 
         {/* Top Bar inside Video Frame */}
-        <div className="relative z-10 flex items-center justify-between gap-3 px-4 sm:px-5 pt-4 text-xs text-slate-200">
+        <div className="relative z-10 flex items-center justify-between gap-1 px-3 sm:px-5 pt-4 text-xs text-slate-200">
           <div className="flex items-center gap-2 font-mono tabular-nums">
             <span className="text-emerald-400 font-semibold">30s Overview</span>
             <span aria-hidden="true" className="text-slate-500">·</span>
