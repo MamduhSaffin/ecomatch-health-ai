@@ -17,6 +17,7 @@ import {
   createInitialInventoryBatches,
   getNetworkModelBenchmark,
 } from '../engines/index';
+import { OfficialCompetitionEvidence } from '../components/OfficialCompetitionEvidence';
 import { BrandMark } from '../components/BrandMark';
 import { CommonQuestionsSection } from '../components/CommonQuestionsSection';
 import { HeroOverviewVideo } from '../components/HeroOverviewVideo';
@@ -90,7 +91,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
       'Competition: 10Alytics Global Hackathon 2026 | Health Track | UN SDG 12',
       'Data Provenance: Reproducible Synthetic Healthcare Consumables Dataset (Seed 20261012)',
       '',
-      `Facilities Modeled: ${FACILITIES.length} verified facilities across 3 regional corridors`,
+      `Facilities Modeled: ${FACILITIES.length} synthetic facilities across 3 regional corridors`,
       `Eligible Consumable SKUs: ${PRODUCTS.length} non-regulated medical consumables (zero controlled medicines)`,
       `Historical Consumption Horizon: 104 weeks (Train: 72w | Validation: 16w | Holdout Test: 16w)`,
       `Simulated Net Operational Savings: $${preview.impact.simulatedOptimised.potentialNetSavingsUsd.toLocaleString()}`,
@@ -109,18 +110,19 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
     <div className="min-h-screen bg-slate-50 dark:bg-[#08101E] text-slate-900 dark:text-slate-100">
       {/* STRICT 3-ZONE TOP BAR CONTRACT */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#08101E]/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 flex items-center justify-between gap-2 lg:gap-8">
           {/* Zone 1: Single-line brand wordmark */}
           <a
             href="#top"
-            className="flex items-center gap-2.5 text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white min-w-0"
           >
             <BrandMark className="w-7 h-7" />
             <span>EcoMatch Health AI</span>
           </a>
 
           {/* Zone 2: 5 concise single-line nav links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <nav className="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="#official-evidence" className="hover:text-slate-950 dark:hover:text-white">Evidence</a>
             <a href="#redistribution-network" className="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
               Network
             </a>
@@ -153,7 +155,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
 
       <main id="top">
         {/* LIVE IMPACT TICKER — CSS-animated growing count of redistributed supplies */}
-        <LiveImpactTicker matches={preview.matches} impact={preview.impact} />
+        
 
         {/* HERO SECTION — Communicates problem, innovation, solution & impact in <30s */}
         <section className="max-w-7xl mx-auto px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
@@ -164,10 +166,10 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
                   10Alytics Global Hackathon 2026 · Health Track · UN SDG 12
                 </p>
                 <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.08]">
-                  Predict Waste. Redistribute Resources. Expand Healthcare Capacity.
+                  Expand Healthcare Capacity. Reduce Waste. Grow Responsibly.
                 </h1>
                 <p className="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                  Healthcare facilities discard expiring medical consumables while neighbouring clinics face urgent stockouts. EcoMatch Health AI unifies chronological demand forecasting, FEFO expiry-risk scoring, explainable matchmaking, and linear-programming redistribution into one human-governed circular network.
+                  Healthcare facilities discard expiring medical consumables while neighbouring clinics face urgent stockouts. EcoMatch Health AI unifies chronological demand forecasting, FEFO expiry-risk scoring, explainable matchmaking, and constrained greedy redistribution into one human-governed circular network.
                 </p>
               </div>
 
@@ -218,12 +220,12 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
               </p>
             </div>
             <div className="bg-white dark:bg-[#0D192B] p-5">
-              <p className="text-xs text-slate-500 dark:text-slate-400">Simulated Net Savings · LP Engine</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Simulated Net Savings · Redistribution Engine</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
                 ${preview.impact.simulatedOptimised.potentialNetSavingsUsd.toLocaleString()}
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                ${preview.impact.simulatedOptimised.potentialProcurementSavingsUsd.toLocaleString()} avoided procurement net of transit
+                ${preview.impact.simulatedOptimised.potentialProcurementSavingsUsd.toLocaleString()} avoided procurement before transport costs
               </p>
             </div>
             <div className="bg-white dark:bg-[#0D192B] p-5">
@@ -247,6 +249,9 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
           </div>
         </section>
 
+        <OfficialCompetitionEvidence />
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-4"><h2 className="text-2xl font-bold">Additional independent inventory simulation</h2><p className="text-sm mt-2">The following inventory and environmental outcomes are illustrative simulations, not organiser measurements or verified real-world benefits.</p></section>
+        <LiveImpactTicker matches={preview.matches} impact={preview.impact} />
         {/* SECTION 2: INTERACTIVE REGIONAL REDISTRIBUTION NETWORK MAP (SVG FLOWS) */}
         <RegionalDistributionMap
           facilities={FACILITIES}
@@ -259,7 +264,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
           <div className="max-w-7xl mx-auto px-6">
             <div className="max-w-3xl">
               <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                Health Track Problem Statement · UN SDG 12 Alignment
+                Expanding Production in the Face of Environmental Responsibility · UN SDG 12
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
                 Isolated procurement creates simultaneous expiry waste and clinical shortages.
@@ -375,7 +380,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
                   Capacitated Multi-Facility Redistribution Solver
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Solves a minimum-cost capacitated redistribution and procurement optimisation programme balancing courier distance, safety-stock compliance, budget constraints, and expiry deadlines—benchmarked side-by-side against conventional isolated procurement.
+                  Uses a constrained greedy allocation heuristic to balance courier distance, safety stock, procurement constraints and expiry deadlines. It compares against conventional isolated procurement without claiming global optimality.
                 </p>
               </div>
 
@@ -385,7 +390,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
                   Audit-Ready SDG 12 Attribution
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Explicitly separates Observed Ledger transfers, Model Predictions, Simulated LP outcomes, and Estimated CO2e savings (net of courier transport emissions) using documented weight and emission factors.
+                  Explicitly separates Observed Ledger transfers, Model Predictions, Simulated redistribution outcomes, and Estimated CO2e savings (net of courier transport emissions) using documented weight and emission factors.
                 </p>
               </div>
 
@@ -395,7 +400,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
                   Evidence-Grounded Operations Assistant
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Retrieves live batch risks, active matches, and LP savings to answer executive supply questions with cited evidence and proposed approval actions—strictly refusing clinical diagnosis or treatment advice.
+                  Retrieves live batch risks, active matches, and simulated savings to answer executive supply questions with cited evidence and proposed approval actions—strictly refusing clinical diagnosis or treatment advice.
                 </p>
               </div>
             </div>
@@ -489,7 +494,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
                         Transparent Formulas & Provenance Separation
                       </h3>
                       <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                        {preview.impact.methodologyNotes.syntheticDataDisclosure}. All metrics are strictly separated into Observed Ledger values, Model Predictions, Simulated LP Outcomes, and Estimated Environmental Benefits.
+                        {preview.impact.methodologyNotes.syntheticDataDisclosure}. All metrics are strictly separated into Observed Ledger values, Model Predictions, Simulated redistribution outcomes, and Estimated Environmental Benefits.
                       </p>
                       <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 font-mono">
                         <li>• Emission Factors: {preview.impact.methodologyNotes.emissionFactorRange}</li>
@@ -552,7 +557,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 dark:text-slate-300">
                     <div>
                       <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                        Strict 12-Slide Competition Pitch Deck
+                        Competition Pitch Deck
                       </h3>
                       <p className="mt-2 leading-relaxed">
                         Full 12-slide executive pitch narrative prepared in `docs/pitch-deck-12-slides.md` covering Title, Problem, Evidence & SDG 12, Solution, Innovation, Data & Analysis, Machine Learning, Architecture, Live Demo, Measurable Impact, Scalability, and Conclusion.
@@ -573,7 +578,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 dark:text-slate-300">
                     <div>
                       <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                        Demonstration Video (&lt;10 MB Spec)
+                        Demonstration Video (format to verify)
                       </h3>
                       <p className="mt-2 leading-relaxed">
                         Complete 75-second scene-by-scene narration script, live-demo recording checklist, and FFmpeg H.264 encoding recipe targeting ≤ 9.0 MB are documented in `docs/demo-video-storyboard.md`. Final screen-captured MP4 is tracked as outstanding in the submission manifest.
@@ -634,7 +639,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
                 {
                   phase: 'Phase 01',
                   title: 'Isolated Demo & Validation',
-                  desc: 'Public Judge Demo sandbox with reproducible synthetic consumables dataset, verified ML benchmarks, and transparent LP optimisation.',
+                  desc: 'Public Judge Demo sandbox with reproducible synthetic consumables dataset, verified ML benchmarks, and transparent constrained greedy allocation.',
                 },
                 {
                   phase: 'Phase 02',
