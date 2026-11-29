@@ -116,7 +116,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
             href="#top"
             className="flex items-center gap-2.5 text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white min-w-0"
           >
-            <BrandMark className="w-7 h-7" />
+            <BrandMark className="w-7 h-7 shrink-0" />
             <span>EcoMatch Health AI</span>
           </a>
 
@@ -145,7 +145,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
             <button
               type="button"
               onClick={onExploreDemo}
-              className="px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               Explore Live Demo
             </button>
@@ -158,14 +158,14 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
         
 
         {/* HERO SECTION — Communicates problem, innovation, solution & impact in <30s */}
-        <section className="max-w-7xl mx-auto px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-16 lg:pt-16 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-5 flex flex-col justify-between gap-6">
               <div>
                 <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
                   10Alytics Global Hackathon 2026 · Health Track · UN SDG 12
                 </p>
-                <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.08]">
+                <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.08]">
                   Expand Healthcare Capacity. Reduce Waste. Grow Responsibly.
                 </h1>
                 <p className="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -211,7 +211,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
           {/* Full-width 4-Column Transparent Proof Strip directly below Hero Split */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
             <div className="bg-white dark:bg-[#0D192B] p-5">
-              <p className="text-xs text-slate-500 dark:text-slate-400">Inventory At Risk · Model Prediction</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Synthetic Inventory At Risk · Model Prediction</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-950 dark:text-white">
                 ${preview.impact.predicted.inventoryAtRiskUsd.toLocaleString()}
               </p>
@@ -238,7 +238,7 @@ export const PublicShowcasePage: React.FC<PublicShowcasePageProps> = ({
               </p>
             </div>
             <div className="bg-white dark:bg-[#0D192B] p-5">
-              <p className="text-xs text-slate-500 dark:text-slate-400">Verified Matches · Eligibility Gated</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Simulated Matches · Eligibility Gated</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-950 dark:text-white">
                 {preview.matches.length} corridors
               </p>
